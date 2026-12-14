@@ -1,0 +1,48 @@
+spec: 1
+guide: form4-remote-printing
+updated: 2026-12-14T05:15:00Z
+overall: in-progress
+summary: >-
+  SSH from Ubuntu to the Windows laptop works and the tunnel is up. Not yet
+  confirmed: PreFormServer answering through the tunnel (section 5) and the
+  solidcraft / Claude connector (section 6, untested plan).
+sections:
+  - n: 1
+    status: done
+    note: PreFormServer installed on the laptop; exact version not recorded.
+  - n: 2
+    status: unverified
+    note: Server has been started by hand; curl through the tunnel not yet confirmed.
+  - n: 3
+    status: done
+    note: OpenSSH Server running, key login works (administrator account, administrators_authorized_keys + icacls).
+  - n: 4
+    status: done
+    note: Tunnel opens with ssh -N -L 44388:localhost:44388.
+  - n: 5
+    status: todo
+  - n: 6
+    status: todo
+    note: Plan only; never run.
+next:
+  - On the laptop, start PreFormServer and wait for READY FOR INPUT (scripts/02-start-preformserver.ps1).
+  - On Ubuntu, with the tunnel open, run scripts/05-verify.sh and report the output.
+  - Do the section 5 dry run (save a .form, check supports in PreForm on the laptop).
+  - Then section 6 together, step by step (scripts/06-connect-solidcraft.sh is untested).
+decisions:
+  - SSH tunnel to a localhost-only PreFormServer; port 44388 is never opened in the firewall or router.
+  - Chosen over running Claude on the laptop and over preform-linux (Wine/Docker); preform-linux may be tested later.
+  - Connector plan is formlabs-local-mcp on Ubuntu with PREFORM_SPAWN=0 and a shared SSHFS jobs folder, because PreFormServer opens files on the laptop and the connector's ssh mode does not support Windows hosts.
+  - Start with FORMLABS_TOOLS=prep (no printing) until the flow is trusted.
+gotchas:
+  - SSH timed out until the laptop Wi-Fi was switched from Public to Private (Set-NetConnectionProfile -InterfaceAlias "Wi-Fi" -NetworkCategory Private). Check this first if SSH breaks again.
+  - The key files do not exist by default and C:\ProgramData is hidden; create them with Set-Content -Encoding ascii, not Notepad.
+  - The person logs in to Windows with a PIN, which does not work for SSH; key auth replaces it.
+open_questions:
+  - Does the laptop's PreFormServer expose /v1/ paths or the legacy ones?
+environment:
+  printer: Formlabs Form 4
+  laptop_os: Windows (administrator account)
+  main_computer: Ubuntu, running solidcraft (MCP solidcraft-live in Claude Code, user scope)
+  preformserver_port: 44388
+  ssh_host_alias: formlabs-laptop

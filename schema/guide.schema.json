@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/turtlespeed-bot/instructions/schema/guide.schema.json",
+  "title": "Instruction guide frontmatter (spec 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "id", "title", "summary", "status", "created", "updated", "platforms", "sections"],
+  "properties": {
+    "spec": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "status": { "enum": ["draft", "stable", "deprecated"] },
+    "created": { "type": "string", "format": "date" },
+    "updated": { "type": "string", "format": "date" },
+    "tags": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "uniqueItems": true },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["windows", "ubuntu", "linux", "macos", "raspberry-pi", "any"] }
+    },
+    "source": { "type": "string", "format": "uri" },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "title", "platform", "scripts"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1, "maximum": 99 },
+          "title": { "type": "string", "minLength": 1 },
+          "platform": { "enum": ["windows", "ubuntu", "linux", "macos", "raspberry-pi", "any"] },
+          "scripts": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*\\.(ps1|sh)$" }
+          }
+        }
+      }
+    }
+  }
+}

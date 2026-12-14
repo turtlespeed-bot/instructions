@@ -1,0 +1,94 @@
+{
+  "spec": 1,
+  "guides": [
+    {
+      "spec": 1,
+      "id": "form4-remote-printing",
+      "title": "Form 4 remote printing setup guide",
+      "summary": "Send print jobs from an Ubuntu machine to a Formlabs Form 4 through PreFormServer on a Windows laptop, over an SSH tunnel so the unauthenticated Local API is never exposed.",
+      "status": "draft",
+      "created": "2026-12-14",
+      "updated": "2026-12-14",
+      "tags": [
+        "formlabs",
+        "form-4",
+        "preformserver",
+        "ssh",
+        "solidcraft",
+        "3d-printing"
+      ],
+      "platforms": [
+        "windows",
+        "ubuntu"
+      ],
+      "source": "https://claude.ai/artifact/M4aen3F6deqTcQzrMeC2gW",
+      "sections": [
+        {
+          "n": 1,
+          "title": "Laptop prerequisites and PreFormServer install",
+          "platform": "windows",
+          "scripts": [
+            "01-check-prereqs.ps1"
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Start PreFormServer on the laptop",
+          "platform": "windows",
+          "scripts": [
+            "02-start-preformserver.ps1"
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Set up SSH on the laptop",
+          "platform": "windows",
+          "scripts": [
+            "03-setup-ssh-server.ps1",
+            "03-install-ssh-key.ps1"
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Set up the Ubuntu side",
+          "platform": "ubuntu",
+          "scripts": [
+            "04-setup-ssh-client.sh",
+            "04-open-tunnel.sh"
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Verify it works",
+          "platform": "ubuntu",
+          "scripts": [
+            "05-verify.sh"
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Connect solidcraft and Claude",
+          "platform": "ubuntu",
+          "scripts": [
+            "06-connect-solidcraft.sh"
+          ]
+        }
+      ],
+      "path": "guides/form4-remote-printing/README.md",
+      "url": "https://github.com/turtlespeed-bot/instructions/blob/main/guides/form4-remote-printing/README.md",
+      "progress": "in-progress",
+      "progress_updated": "2026-12-14T05:15:00Z",
+      "scripts": [
+        "01-check-prereqs.ps1",
+        "02-start-preformserver.ps1",
+        "03-install-ssh-key.ps1",
+        "03-setup-ssh-server.ps1",
+        "04-open-tunnel.sh",
+        "04-setup-ssh-client.sh",
+        "05-verify.sh",
+        "06-connect-solidcraft.sh",
+        "troubleshoot-ssh.ps1"
+      ]
+    }
+  ]
+}
