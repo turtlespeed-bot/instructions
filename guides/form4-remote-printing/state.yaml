@@ -1,34 +1,38 @@
 spec: 1
 guide: form4-remote-printing
-updated: 2026-12-15T01:10:00Z
+updated: 2026-12-15T20:50:00Z
 overall: in-progress
 summary: >-
-  SSH from Ubuntu to the Windows laptop works and the tunnel is up. Not yet
-  confirmed: PreFormServer answering through the tunnel (section 5) and the
-  solidcraft / Claude connector (section 6, untested plan).
+  Working end to end through section 5: SSH key login, tunnel and verification
+  from Ubuntu all pass. Next is section 6, the solidcraft / formlabs-local-mcp
+  hookup.
 sections:
   - n: 1
     status: done
     note: PreFormServer installed on the laptop; exact version not recorded.
   - n: 2
-    status: unverified
-    note: Server has been started by hand; curl through the tunnel not yet confirmed.
+    status: done
+    note: Started by hand from PowerShell; answers through the tunnel.
   - n: 3
     status: done
-    note: OpenSSH Server running, key login works (administrator account, administrators_authorized_keys + icacls).
+    note: >-
+      OpenSSH Server running, key login works (administrator account,
+      administrators_authorized_keys + icacls). PasswordAuthentication no set,
+      uncommented and above the Match block.
   - n: 4
     status: done
-    note: Tunnel opens with ssh -N -L 44388:localhost:44388.
+    note: >-
+      Key with a non-default name, used through a ~/.ssh/config Host alias
+      (IdentityFile + IdentitiesOnly). Tunnel: ssh -N -L 44388:127.0.0.1:44388 <alias>.
   - n: 5
-    status: todo
+    status: done
+    note: Verified from Ubuntu against /devices/ through the tunnel.
   - n: 6
     status: todo
-    note: Plan only; never run.
+    note: Next step. Plan only; never run.
 next:
-  - On the laptop, start PreFormServer and wait for READY FOR INPUT (scripts/02-start-preformserver.ps1).
-  - On Ubuntu, with the tunnel open, run scripts/05-verify.sh and report the output.
-  - Do the section 5 dry run (save a .form, check supports in PreForm on the laptop).
-  - Then section 6 together, step by step (scripts/06-connect-solidcraft.sh is untested).
+  - Section 6, step by step together - create C:\PreFormJobs on the laptop, mount it over SSHFS, register formlabs-local-mcp (scripts/06-connect-solidcraft.sh --alias <alias>).
+  - First job - export a small STL from solidcraft into the jobs folder, prepare it with FORMLABS_TOOLS=prep and save a .form to check in PreForm before any real print.
 decisions:
   - SSH tunnel to a localhost-only PreFormServer; port 44388 is never opened in the firewall or router.
   - Chosen over running Claude on the laptop and over preform-linux (Wine/Docker); preform-linux may be tested later.
@@ -38,6 +42,11 @@ gotchas:
   - SSH timed out until the laptop Wi-Fi was switched from Public to Private (Set-NetConnectionProfile -InterfaceAlias "Wi-Fi" -NetworkCategory Private). Check this first if SSH breaks again.
   - The key files do not exist by default and C:\ProgramData is hidden; create them with Set-Content -Encoding ascii, not Notepad.
   - A Windows PIN login does not work for SSH; key auth replaces it.
+  - The ssh user is the Windows account name (whoami on the laptop), not the Ubuntu username; the wrong one gives "Permission denied (publickey,keyboard-interactive)".
+  - PasswordAuthentication no only works uncommented and above the "Match Group administrators" block in sshd_config.
+  - A key with a non-default name is not offered automatically; the Host alias needs IdentityFile and IdentitiesOnly yes.
+  - The tunnel must forward to 127.0.0.1, not localhost; with localhost curl got "Empty reply from server" (Windows resolves localhost to IPv6).
+  - Check the server with a real endpoint such as /devices/, not the bare /.
 open_questions:
   - Does the laptop's PreFormServer expose /v1/ paths or the legacy ones?
 environment:
@@ -45,4 +54,4 @@ environment:
   laptop_os: Windows (administrator account)
   main_computer: Ubuntu, running solidcraft
   preformserver_port: 44388
-  ssh_host_alias: formlabs-laptop
+  ssh_host_alias: laptop

@@ -21,23 +21,30 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-base="http://localhost:$port"
+base="http://127.0.0.1:$port"
 pass() { echo "PASS  $*"; }
+is_json() { [[ "${1:0:1}" == "[" || "${1:0:1}" == "{" ]]; }
 fail() { echo "FAIL  $*"; exit 1; }
 
-# 1. Server answers
-if ! root=$(curl -fsS --max-time 10 "$base/"); then
-  fail "no answer at $base/. Is the tunnel open (04-open-tunnel.sh) and PreFormServer READY FOR INPUT?"
-fi
-pass "server answers: $root"
-
-# 2. API version: /v1/ on newer servers, legacy paths otherwise
+# 1. Server answers on a real endpoint (the bare / is not a reliable check).
+#    Legacy paths first, then /v1/ for newer servers.
 prefix=""
-if v1=$(curl -fsS --max-time 10 "$base/v1/" 2>/dev/null); then
+if out=$(curl -fsS --max-time 10 "$base/devices/" 2>&1) && is_json "$out"; then
+  pass "server answers at $base/devices/"
+elif out=$(curl -fsS --max-time 10 "$base/v1/devices/" 2>&1) && is_json "$out"; then
   prefix="/v1"
-  pass "API v1 available: $v1"
+  pass "server answers at $base/v1/devices/ (API v1 paths)"
 else
-  pass "no /v1/ (older server); using legacy paths"
+  echo "      $out"
+  if grep -qi "empty reply" <<<"$out"; then
+    fail "empty reply: the tunnel forwards to localhost on the laptop. Use 127.0.0.1 (ssh -N -L $port:127.0.0.1:$port <alias>)"
+  fi
+  fail "no answer at $base. Is the tunnel open (04-open-tunnel.sh) and PreFormServer READY FOR INPUT?"
+fi
+
+# 2. Server version (informational)
+if ver=$(curl -sS --max-time 10 "$base$prefix/" 2>/dev/null); then
+  echo "INFO  $base$prefix/ says: $ver"
 fi
 
 # 3. Discover the printer

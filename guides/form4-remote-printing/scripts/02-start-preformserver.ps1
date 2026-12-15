@@ -55,7 +55,7 @@ if ($inUse) {
     throw "Port $Port is already used by '$owner'. Close it (often a second PreForm) and run this again."
 }
 
-Write-Host "Starting PreFormServer on localhost:$Port. Wait for 'READY FOR INPUT' (first start can take a minute)."
-Write-Host "Leave this window open. Check from another window: curl.exe http://localhost:$Port/"
+Write-Host "Starting PreFormServer on 127.0.0.1:$Port. Wait for 'READY FOR INPUT' (first start can take a minute)."
+Write-Host "Leave this window open. Check from another window: curl.exe http://127.0.0.1:$Port/devices/"
 Set-Location $PreFormDir
 & $exe --port $Port

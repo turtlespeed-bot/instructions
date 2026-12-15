@@ -63,6 +63,6 @@ $user = (whoami).Split('\')[-1]
 # net localgroup works for local and Microsoft accounts alike.
 $isAdmin = [bool]((net localgroup administrators) | Where-Object { $_.Trim().Split('\')[-1] -eq $user })
 Write-Host ''
-Write-Host "SSH username: $user" -ForegroundColor Green
+Write-Host "SSH username: $user (use this from Ubuntu, not your Ubuntu username)" -ForegroundColor Green
 Write-Host "Account type: $(if ($isAdmin) { 'Administrator' } else { 'Standard user' })"
 Write-Host 'Next: on Ubuntu run 04-setup-ssh-client.sh to make a key, then here run .\03-install-ssh-key.ps1'

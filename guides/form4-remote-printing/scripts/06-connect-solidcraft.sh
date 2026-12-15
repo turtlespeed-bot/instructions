@@ -8,10 +8,10 @@
 # Create C:\PreFormJobs on the laptop first.
 #
 # Usage:
-#   ./06-connect-solidcraft.sh [--alias formlabs-laptop] [--port 44388] [--mount ~/preform-jobs] [--tools prep|all]
+#   ./06-connect-solidcraft.sh [--alias laptop] [--port 44388] [--mount ~/preform-jobs] [--tools prep|all]
 set -euo pipefail
 
-alias_name="formlabs-laptop" port="44388" mount_dir="$HOME/preform-jobs" tools="prep"
+alias_name="laptop" port="44388" mount_dir="$HOME/preform-jobs" tools="prep"
 remote_dir="C:/PreFormJobs" mcp_version="1.1.3"
 usage() { awk 'NR>1 && /^#/ { sub(/^# ?/, ""); print; next } NR>1 { exit }' "$0"; }
 while [[ $# -gt 0 ]]; do
@@ -40,7 +40,7 @@ if claude mcp get formlabs >/dev/null 2>&1; then
   echo "A 'formlabs' connector already exists; remove it first to change it: claude mcp remove formlabs --scope user"
 else
   claude mcp add --scope user --transport stdio \
-    --env "PREFORM_SERVER_URL=http://localhost:$port" \
+    --env "PREFORM_SERVER_URL=http://127.0.0.1:$port" \
     --env PREFORM_SPAWN=0 \
     --env PREFORM_SERVER_PATH_STYLE=native \
     --env "PREFORM_PATH_MAP=$mount_dir=$remote_dir" \

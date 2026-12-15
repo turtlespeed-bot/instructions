@@ -41,7 +41,7 @@ sections:
 
 The Ubuntu machine (running your design software, such as solidcraft) sends print jobs over an encrypted SSH tunnel to PreFormServer on the Windows laptop, which slices them and sends them to the Form 4. PreFormServer is Formlabs' headless version of PreForm, and it exposes the Formlabs Local API over plain HTTP on port 44388.
 
-- **Ubuntu computer:** designs the part (for example in solidcraft), exports the STL, and calls the API at `http://localhost:44388` through the tunnel.
+- **Ubuntu computer:** designs the part (for example in solidcraft), exports the STL, and calls the API at `http://127.0.0.1:44388` through the tunnel.
 - **Windows laptop:** runs PreFormServer (load, auto-orient, supports, slice, send) and OpenSSH Server.
 - **Form 4:** on the same network as the laptop; receives the sliced job from PreFormServer.
 
@@ -75,7 +75,7 @@ Run it from PowerShell in its own folder, and leave that window open: closing it
 1. Open PowerShell and go to the folder: `cd "C:\PreFormServer"` (use your actual folder).
 2. Start it: `.\PreFormServer.exe --port 44388`. In PowerShell the `.\` prefix is required; in cmd you can leave it out. `--port` is required, and 44388 is the port Formlabs uses in all its examples.
 3. Wait for the line **`READY FOR INPUT`**. The first start can take a minute.
-4. In a second PowerShell window, check it locally: `curl.exe http://localhost:44388/`. It should return JSON with a `version`.
+4. In a second PowerShell window, check it locally: `curl.exe http://127.0.0.1:44388/devices/`. It should return JSON (an empty list is fine at this point).
 
 PreFormServer listens on **localhost only** and has no API keys, per the [Formlabs API reference](https://developer.formlabs.com/api-reference). That is why the SSH tunnel below is needed: other machines can't reach port 44388 directly, which is what you want.
 
@@ -96,7 +96,7 @@ The laptop runs OpenSSH Server and accepts only your Ubuntu machine's SSH key. I
     - `Start-Service sshd`
     - `Set-Service -Name sshd -StartupType Automatic`
 3. Check the firewall rule the installer creates: `Get-NetFirewallRule -Name *OpenSSH-Server*`. It should be Enabled. To limit it to home networks, run `Set-NetFirewallRule -Name OpenSSH-Server-In-TCP -Profile Private`.
-4. Find your SSH username: run `whoami` (normal PowerShell). The part after the backslash is the username.
+4. Find your SSH username: run `whoami` (normal PowerShell). The part after the backslash is the username. **This Windows account name is the user you SSH in as from Ubuntu, not your Ubuntu username.** Using the Ubuntu name fails with `Permission denied (publickey,keyboard-interactive)` even when the key is installed correctly.
 
 **Make sure the laptop's network is Private.** The SSH firewall rule only applies on the Private profile, so on a Public network `ssh` just times out. In admin PowerShell, run `Get-NetConnectionProfile` and look at `NetworkCategory`. If it says `Public`, fix it with:
 
@@ -118,7 +118,7 @@ Where the key goes depends on whether your Windows account is an administrator (
 | Administrator | `C:\ProgramData\ssh\administrators_authorized_keys` | Lock the file down (below) |
 | Standard user | `C:\Users\<you>\.ssh\authorized_keys` | None |
 
-**Neither key file exists yet: you create it.** `C:\ProgramData` is also hidden in File Explorer, so the files won't show up there. Don't make the file in Notepad, which can add `.txt` or save it in an encoding sshd can't read. Use PowerShell instead, pasting the whole one-line contents of Ubuntu's `~/.ssh/id_ed25519.pub` between the quotes.
+**Neither key file exists yet: you create it.** `C:\ProgramData` is also hidden in File Explorer, so the files won't show up there. Don't make the file in Notepad, which can add `.txt` or save it in an encoding sshd can't read. Use PowerShell instead, pasting the whole one-line contents of your Ubuntu public key (the `.pub` file, for example `~/.ssh/id_ed25519.pub`) between the quotes.
 
 **Administrator account** (admin PowerShell):
 
@@ -136,31 +136,35 @@ Set-Content -Path "$env:USERPROFILE\.ssh\authorized_keys" -Value "ssh-ed25519 AA
 
 Check it with `Get-Content` on the same path: it should print your key as one unbroken line. Without the `icacls` permission fix, Windows silently ignores an administrator's key and asks for a password instead.
 
-**Optional hardening** (after key login works): in `C:\ProgramData\ssh\sshd_config` set `PasswordAuthentication no`, then `Restart-Service sshd`. The key script does this with `-DisablePasswordAuth`. If you ever need password login instead, it's your Microsoft account password, not the PIN.
+**Optional hardening** (after key login works): in `C:\ProgramData\ssh\sshd_config`, add the line `PasswordAuthentication no` **uncommented** (no `#` in front) and **above** the `Match Group administrators` block near the end of the file. Anything below a `Match` line only applies inside that match, so the setting is ignored there. Then run `Restart-Service sshd`. The key script does this with `-DisablePasswordAuth`, and keeps a backup as `sshd_config.bak`. If you ever need password login instead, it's your Microsoft account password, not the PIN.
 
 ## 4. Set up the Ubuntu side
 
-**Scripts:** [scripts/04-setup-ssh-client.sh](scripts/04-setup-ssh-client.sh) creates the key, adds the `formlabs-laptop` shortcut and tests the login. [scripts/04-open-tunnel.sh](scripts/04-open-tunnel.sh) opens the tunnel (add `--autossh` to keep it up).
+**Scripts:** [scripts/04-setup-ssh-client.sh](scripts/04-setup-ssh-client.sh) uses your existing key (or creates one if you have none), adds the `laptop` shortcut and tests the login. [scripts/04-open-tunnel.sh](scripts/04-open-tunnel.sh) opens the tunnel (add `--autossh` to keep it up).
 
 Ubuntu holds the SSH key and opens the tunnel; nothing else needs installing for the first test.
 
-1. **Create a key** (skip if `~/.ssh/id_ed25519.pub` already exists): `ssh-keygen -t ed25519`. A passphrase is optional. Copy the contents of `~/.ssh/id_ed25519.pub` into the laptop's key file (section 3).
-2. **Test the login:** `ssh <user>@<laptop-ip>`. It should log you in with no password prompt and land in a Windows `cmd` prompt. Type `exit`.
-3. **Add a shortcut** so you don't retype it. Add this to `~/.ssh/config`:
+1. **Use or create a key.** If you already made one for the laptop, use it; don't make a second. Otherwise run `ssh-keygen -t ed25519` (a passphrase is optional). Copy the contents of the key's `.pub` file into the laptop's key file (section 3).
+2. **Add a shortcut** to `~/.ssh/config`. This is required if your key has a non-default name (for example `~/.ssh/printer`): ssh only offers `id_ed25519`, `id_rsa` and similar names on its own, so another key needs `IdentityFile`. `<windows-user>` is the name from `whoami` on the laptop.
 
     ```
-    Host formlabs-laptop
+    Host laptop
         HostName <laptop-ip>
-        User <user>
-        IdentityFile ~/.ssh/id_ed25519
-        LocalForward 44388 localhost:44388
+        User <windows-user>
+        IdentityFile ~/.ssh/<your-key>
+        IdentitiesOnly yes
+        LocalForward 44388 127.0.0.1:44388
         ServerAliveInterval 30
         ExitOnForwardFailure yes
     ```
 
-4. **Open the tunnel:** `ssh -N formlabs-laptop` (the long form is `ssh -N -L 44388:localhost:44388 <user>@<laptop-ip>`). It prints nothing and keeps running; leave that terminal open. Ubuntu's `http://localhost:44388` now reaches PreFormServer on the laptop, encrypted.
+3. **Test the login:** `ssh laptop`. It should log you in with no password prompt and land in a Windows `cmd` prompt. Type `exit`.
 
-**Optional: keep the tunnel up automatically.** Install `autossh` (`sudo apt install autossh`) and run `autossh -M 0 -N formlabs-laptop` instead. It reconnects after the laptop sleeps or the Wi-Fi drops. It can later become a systemd user service once everything works.
+4. **Open the tunnel:** `ssh -N laptop` (the long form is `ssh -N -L 44388:127.0.0.1:44388 laptop`). It prints nothing and keeps running; leave that terminal open. Ubuntu's `http://127.0.0.1:44388` now reaches PreFormServer on the laptop, encrypted.
+
+**Forward to `127.0.0.1`, not `localhost`.** On the laptop, Windows can resolve `localhost` to the IPv6 address `::1`, where PreFormServer isn't listening. The tunnel then opens fine, but every request gets `curl: (52) Empty reply from server`.
+
+**Optional: keep the tunnel up automatically.** Install `autossh` (`sudo apt install autossh`) and run `autossh -M 0 -N laptop` instead. It reconnects after the laptop sleeps or the Wi-Fi drops. It can later become a systemd user service once everything works.
 
 ## 5. Verify it works
 
@@ -168,19 +172,19 @@ Ubuntu holds the SSH key and opens the tunnel; nothing else needs installing for
 
 Run these on Ubuntu with the tunnel open and PreFormServer showing `READY FOR INPUT`. Each step should pass before the next.
 
-1. **Server answers:** `curl http://localhost:44388/` returns JSON with a `version` (expect 3.66.x).
-2. **API version:** `curl http://localhost:44388/v1/`. PreFormServer 3.66 reports the API version here. If this returns JSON, use the `/v1/` paths from the [current API reference](https://developer.formlabs.com/api-reference); if it returns 404, use the older paths below without `/v1`.
+1. **Server answers:** `curl http://127.0.0.1:44388/devices/` returns JSON (a list of printers, possibly empty before discovery). Use a real endpoint like this one: the bare `/` isn't a reliable check.
+2. **API paths:** if step 1 returns 404, try `curl http://127.0.0.1:44388/v1/devices/`. If that one answers, your server uses the `/v1/` paths from the [current API reference](https://developer.formlabs.com/api-reference); add `/v1` to the paths below.
 3. **Find the printer:**
 
     ```bash
-    curl -X POST http://localhost:44388/discover-devices/ \
+    curl -X POST http://127.0.0.1:44388/discover-devices/ \
       -H "Content-Type: application/json" \
       -d '{"timeout_seconds": 10}'
     ```
 
     If it finds nothing, discover at the printer's IP instead by sending `{"ip_address": "<printer-ip>", "timeout_seconds": 10}`.
 
-4. **List printers:** `curl "http://localhost:44388/devices/?can_print=true"` should show the Form 4 with its serial name.
+4. **List printers:** `curl "http://127.0.0.1:44388/devices/?can_print=true"` should show the Form 4 with its serial name.
 5. **Dry run without printing:** create a scene, import a small STL from a folder on the laptop, auto-orient, auto-support, and save a `.form` file. Open that `.form` in PreForm on the laptop and check the supports by eye before sending a real print.
 
 Printing to the Form 4 by its IP or serial name on your network needs no Formlabs login. A login (`/login/`) is only needed for Dashboard-registered printers, Fleet Control queues or printing from outside your network.
@@ -194,12 +198,12 @@ Once section 5 passes, the plan is to add the [formlabs-local-mcp](https://githu
 **The one catch is file paths.** PreFormServer opens STL files on the laptop, not on Ubuntu, and the connector's own SSH mode doesn't support Windows hosts. The plan is a shared jobs folder over the same SSH connection:
 
 1. On the laptop, create `C:\PreFormJobs`.
-2. On Ubuntu, mount it: `sudo apt install sshfs`, `mkdir ~/preform-jobs`, then `sshfs formlabs-laptop:/C:/PreFormJobs ~/preform-jobs`.
+2. On Ubuntu, mount it: `sudo apt install sshfs`, `mkdir ~/preform-jobs`, then `sshfs laptop:/C:/PreFormJobs ~/preform-jobs`.
 3. Add the connector with the tunnel and the folder mapping:
 
     ```bash
     claude mcp add --scope user --transport stdio \
-      --env PREFORM_SERVER_URL=http://localhost:44388 \
+      --env PREFORM_SERVER_URL=http://127.0.0.1:44388 \
       --env PREFORM_SPAWN=0 \
       --env PREFORM_SERVER_PATH_STYLE=native \
       --env PREFORM_PATH_MAP=/home/<you>/preform-jobs=C:/PreFormJobs \
@@ -218,7 +222,7 @@ Once section 5 passes, the plan is to add the [formlabs-local-mcp](https://githu
 4. Save a `.form` for review in PreForm on the laptop.
 5. Once approved, send it to the Form 4 by IP or serial name.
 
-If SSHFS turns out to be flaky, the fallback is copying each STL with `scp file.stl formlabs-laptop:/C:/PreFormJobs/` before importing.
+If SSHFS turns out to be flaky, the fallback is copying each STL with `scp file.stl laptop:/C:/PreFormJobs/` before importing.
 
 ## Security notes
 
@@ -226,7 +230,7 @@ The Local API has no authentication and no encryption, so the only thing protect
 
 - **Never port-forward** 44388 or 22 on your router, and never put the laptop in a DMZ.
 - **Don't open 44388** in Windows Firewall. With the tunnel it isn't needed, and PreFormServer only listens on localhost anyway.
-- **SSH by key only.** Once key login works, set `PasswordAuthentication no`. Keep `~/.ssh/id_ed25519` private on Ubuntu; if that machine is ever compromised, delete its line from the laptop's key file.
+- **SSH by key only.** Once key login works, set `PasswordAuthentication no`. Keep the private key (`~/.ssh/<your-key>`, without `.pub`) private on Ubuntu; if that machine is ever compromised, delete its line from the laptop's key file.
 - **Private networks only.** Keep the laptop's network on Private and SSH limited to the Private profile, so the setup is closed on café or hotel Wi-Fi.
 - **Stop it when idle.** Close the PreFormServer window and the tunnel when you're not printing.
 - **Check before a real print.** Save a `.form` and look at it in PreForm first, at least until the automated flow has proven itself on a few parts.
@@ -240,8 +244,11 @@ The Local API has no authentication and no encryption, so the only thing protect
 | `.\PreFormServer.exe` not recognized | Wrong folder, or missing `.\` | `cd` into the folder holding the exe; in PowerShell keep the `.\` prefix |
 | Server never prints `READY FOR INPUT` | First start still unpacking, or port 44388 in use | Wait a minute; check with `netstat -ano \| findstr 44388` and close the other program (often a second PreForm or PreFormServer) |
 | `ssh` says Connection refused or times out | Network set to Public, sshd not running, firewall blocking 22, or wrong IP | Run the checks below |
+| `Permission denied (publickey,keyboard-interactive)` | Wrong username, or the key isn't offered | Use the Windows account name from `whoami` on the laptop, not your Ubuntu name; a key with a non-default name needs `IdentityFile` + `IdentitiesOnly yes` in `~/.ssh/config` (section 4) |
 | `ssh` asks for a password | Key not accepted | Admin account: key must be in `administrators_authorized_keys` with the `icacls` fix; check the key is one unbroken line |
-| Tunnel opens but `curl localhost:44388` fails | PreFormServer not running, or something on Ubuntu already uses 44388 | Check the laptop window; on Ubuntu run `ss -ltnp \| grep 44388` |
+| `PasswordAuthentication no` has no effect | Line still commented, or below the `Match` block | Uncomment it and move it above `Match Group administrators` in `sshd_config`, then `Restart-Service sshd` |
+| `curl: (52) Empty reply from server` through the tunnel | Tunnel forwards to `localhost`, which Windows resolves to IPv6 | Forward to `127.0.0.1`: `ssh -N -L 44388:127.0.0.1:44388 laptop`, and fix `LocalForward` in `~/.ssh/config` |
+| Tunnel opens but `curl 127.0.0.1:44388/devices/` fails | PreFormServer not running, or something on Ubuntu already uses 44388 | Check the laptop window; on Ubuntu run `ss -ltnp \| grep 44388` |
 | `bind: Address already in use` when opening the tunnel | An old tunnel is still running | `pkill -f "ssh -N"` (or close that terminal) and reopen |
 | Discover finds no printer | Printer asleep, on another network, or discovery blocked | Wake the Form 4; confirm it's on the same network; discover by `ip_address` |
 | Tunnel drops after a while | Laptop sleep or Wi-Fi drop | Turn off sleep while printing; use `autossh` |
