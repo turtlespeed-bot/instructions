@@ -9,6 +9,7 @@ Setup guides that a person can follow, a script can run, an AI agent can pick up
 | [Form 4 remote printing setup guide](guides/form4-remote-printing/README.md) | Windows, Ubuntu | In progress |
 | [Starting a small woodworking business in Florida](guides/florida-small-business-startup/README.md) | Any | Not started |
 | [Website setup with Claude, GitHub and Cloudflare Pages](guides/claude-github-cloudflare-website/README.md) | Any | In progress |
+| [AI communication shorthand](guides/ai-communication-shorthand/README.md) | Any | In progress |
 
 ## Layout
 

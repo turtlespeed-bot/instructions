@@ -188,6 +188,92 @@
     },
     {
       "spec": 1,
+      "id": "ai-communication-shorthand",
+      "title": "AI communication shorthand",
+      "summary": "Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as \"VF WT 3C\" for three concept sketches of a Victorian futurism work table.",
+      "status": "draft",
+      "created": "2026-12-15",
+      "updated": "2026-12-15",
+      "tags": [
+        "communication",
+        "shorthand",
+        "glossary",
+        "website",
+        "furniture"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "sections": [
+        {
+          "n": 1,
+          "title": "How to use it",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 2,
+          "title": "Design codes",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 3,
+          "title": "Build and option codes",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 4,
+          "title": "Piece codes",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 5,
+          "title": "What to make",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 6,
+          "title": "How to work",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 7,
+          "title": "Website pages",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 8,
+          "title": "Website parts",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 9,
+          "title": "Examples",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 10,
+          "title": "Adding or changing a code",
+          "platform": "any",
+          "scripts": []
+        }
+      ],
+      "path": "guides/ai-communication-shorthand/README.md",
+      "url": "https://github.com/turtlespeed-bot/instructions/blob/main/guides/ai-communication-shorthand/README.md",
+      "progress": "in-progress",
+      "progress_updated": "2026-12-15T02:40:00Z",
+      "scripts": []
+    },
+    {
+      "spec": 1,
       "id": "claude-github-cloudflare-website",
       "title": "Website setup with Claude, GitHub and Cloudflare Pages",
       "summary": "Set up a plain HTML website so that asking Claude for a change in a project thread edits the GitHub repository, and Cloudflare Pages publishes every push to main on your own domain within a minute or two.",

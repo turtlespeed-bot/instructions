@@ -1,0 +1,40 @@
+spec: 1
+guide: ai-communication-shorthand
+updated: 2026-12-15T02:40:00Z
+overall: in-progress
+summary: >-
+  First version written. The codes are the agent's proposals; the person has
+  not yet used or confirmed them, so every section is unverified.
+sections:
+  - n: 1
+    status: unverified
+  - n: 2
+    status: unverified
+  - n: 3
+    status: unverified
+  - n: 4
+    status: unverified
+  - n: 5
+    status: unverified
+  - n: 6
+    status: unverified
+  - n: 7
+    status: unverified
+  - n: 8
+    status: unverified
+    note: Short version of the website glossary kept with the site's files.
+  - n: 9
+    status: unverified
+  - n: 10
+    status: unverified
+next:
+  - Person reads the code tables and says which codes to change or drop.
+  - Mark a section done once the person has used its codes in real requests.
+decisions:
+  - Website part names keep their plain words; only pages get codes.
+  - The full website glossary stays the place for new website words; this guide is the short version.
+gotchas:
+  - KIT, WIN and TEST each name both a thing and a page; add "page" when the page is meant.
+open_questions:
+  - Are two-letter design codes (YB, VF, OE, RB, SK, SG) the right length, or are short words preferred?
+environment: {}
