@@ -1,0 +1,16 @@
+spec: 1
+guide: replace-with-folder-name
+updated: 2026-01-01T00:00:00Z
+overall: not-started
+summary: Nothing done yet.
+sections:
+  - n: 1
+    status: todo
+  - n: 2
+    status: todo
+next:
+  - Run section 1.
+decisions: []
+gotchas: []
+open_questions: []
+environment: {}

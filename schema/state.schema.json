@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/turtlespeed-bot/instructions/schema/state.schema.json",
+  "title": "Instruction guide progress state (spec 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "guide", "updated", "overall", "summary", "sections", "next"],
+  "properties": {
+    "spec": { "const": 1 },
+    "guide": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "updated": { "type": "string", "format": "date-time" },
+    "overall": { "enum": ["not-started", "in-progress", "blocked", "done"] },
+    "summary": { "type": "string", "minLength": 1 },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "status"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1, "maximum": 99 },
+          "status": { "enum": ["todo", "in-progress", "done", "unverified", "skipped", "blocked"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "next": { "type": "array", "items": { "type": "string" } },
+    "decisions": { "type": "array", "items": { "type": "string" } },
+    "gotchas": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "environment": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean"] } }
+  }
+}

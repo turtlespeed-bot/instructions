@@ -1,0 +1,271 @@
+{
+  "spec": 1,
+  "guides": [
+    {
+      "spec": 1,
+      "id": "form4-remote-printing",
+      "title": "Form 4 remote printing setup guide",
+      "summary": "Send print jobs from an Ubuntu machine to a Formlabs Form 4 through PreFormServer on a Windows laptop, over an SSH tunnel so the unauthenticated Local API is never exposed.",
+      "status": "draft",
+      "created": "2026-12-14",
+      "updated": "2026-12-15",
+      "tags": [
+        "formlabs",
+        "form-4",
+        "preformserver",
+        "ssh",
+        "solidcraft",
+        "3d-printing"
+      ],
+      "platforms": [
+        "windows",
+        "ubuntu"
+      ],
+      "sections": [
+        {
+          "n": 1,
+          "title": "Laptop prerequisites and PreFormServer install",
+          "platform": "windows",
+          "scripts": [
+            "01-check-prereqs.ps1"
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Start PreFormServer on the laptop",
+          "platform": "windows",
+          "scripts": [
+            "02-start-preformserver.ps1"
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Set up SSH on the laptop",
+          "platform": "windows",
+          "scripts": [
+            "03-setup-ssh-server.ps1",
+            "03-install-ssh-key.ps1"
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Set up the Ubuntu side",
+          "platform": "ubuntu",
+          "scripts": [
+            "04-setup-ssh-client.sh",
+            "04-open-tunnel.sh"
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Verify it works",
+          "platform": "ubuntu",
+          "scripts": [
+            "05-verify.sh"
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Connect solidcraft and Claude",
+          "platform": "ubuntu",
+          "scripts": [
+            "06-connect-solidcraft.sh"
+          ]
+        }
+      ],
+      "path": "guides/form4-remote-printing/README.md",
+      "url": "https://github.com/turtlespeed-bot/instructions/blob/main/guides/form4-remote-printing/README.md",
+      "progress": "in-progress",
+      "progress_updated": "2026-12-15T01:10:00Z",
+      "scripts": [
+        "01-check-prereqs.ps1",
+        "02-start-preformserver.ps1",
+        "03-install-ssh-key.ps1",
+        "03-setup-ssh-server.ps1",
+        "04-open-tunnel.sh",
+        "04-setup-ssh-client.sh",
+        "05-verify.sh",
+        "06-connect-solidcraft.sh",
+        "troubleshoot-ssh.ps1"
+      ]
+    },
+    {
+      "spec": 1,
+      "id": "florida-small-business-startup",
+      "title": "Starting a small business in Florida",
+      "summary": "The steps, in order, to open a small Florida business that makes or sells goods or does work for customers. Covers zoning, the LLC, EIN, sales tax registration and resale certificate, banking, insurance, the local receipt, bookkeeping and the yearly dates.",
+      "status": "draft",
+      "created": "2026-12-14",
+      "updated": "2026-12-15",
+      "tags": [
+        "business",
+        "florida",
+        "sales-tax",
+        "llc"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "sections": [
+        {
+          "n": 1,
+          "title": "Confirm the location allows the work",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 2,
+          "title": "Choose the structure and lock in the name",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 3,
+          "title": "Form the LLC on Sunbiz",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 4,
+          "title": "Get an EIN from the IRS",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 5,
+          "title": "Register for sales tax with the Florida Department of Revenue",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 6,
+          "title": "Learn what to tax and what to buy tax-free",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 7,
+          "title": "Open a business bank account",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 8,
+          "title": "Buy insurance and settle workers' compensation",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 9,
+          "title": "Get the local business tax receipt",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 10,
+          "title": "Set up bookkeeping",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 11,
+          "title": "File sales tax returns on schedule",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 12,
+          "title": "Keep up with the yearly dates",
+          "platform": "any",
+          "scripts": []
+        }
+      ],
+      "path": "guides/florida-small-business-startup/README.md",
+      "url": "https://github.com/turtlespeed-bot/instructions/blob/main/guides/florida-small-business-startup/README.md",
+      "progress": "not-started",
+      "progress_updated": "2026-12-15T01:05:00Z",
+      "scripts": []
+    },
+    {
+      "spec": 1,
+      "id": "claude-github-cloudflare-website",
+      "title": "Website setup with Claude, GitHub and Cloudflare Pages",
+      "summary": "Set up a plain HTML website so that asking Claude for a change in a project thread edits the GitHub repository, and Cloudflare Pages publishes every push to main on your own domain within a minute or two.",
+      "status": "draft",
+      "created": "2026-12-14",
+      "updated": "2026-12-14",
+      "tags": [
+        "website",
+        "claude",
+        "github",
+        "cloudflare-pages",
+        "static-site"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "sections": [
+        {
+          "n": 1,
+          "title": "Create the GitHub repository and the site folder",
+          "platform": "any",
+          "scripts": [
+            "01-scaffold-site.sh"
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Put the domain on Cloudflare",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 3,
+          "title": "Create the Cloudflare Pages project",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 4,
+          "title": "Attach the custom domain",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 5,
+          "title": "Connect Claude to GitHub and the repository",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 6,
+          "title": "Write the project instructions",
+          "platform": "any",
+          "scripts": []
+        },
+        {
+          "n": 7,
+          "title": "Ask for a change and check it is live",
+          "platform": "any",
+          "scripts": [
+            "07-check-live.sh"
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Undo changes and keep save points",
+          "platform": "any",
+          "scripts": []
+        }
+      ],
+      "path": "guides/claude-github-cloudflare-website/README.md",
+      "url": "https://github.com/turtlespeed-bot/instructions/blob/main/guides/claude-github-cloudflare-website/README.md",
+      "progress": "in-progress",
+      "progress_updated": "2026-12-14T19:50:00Z",
+      "scripts": [
+        "01-scaffold-site.sh",
+        "07-check-live.sh"
+      ]
+    }
+  ]
+}

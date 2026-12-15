@@ -1,0 +1,47 @@
+spec: 1
+guide: claude-github-cloudflare-website
+updated: 2026-12-14T19:50:00Z
+overall: in-progress
+summary: >-
+  Written from a working setup: a site repository whose docs say Cloudflare
+  Pages publishes site/ on every push to main, with Claude project threads
+  pushing straight to main. The one-time dashboard steps were done by the
+  person before this guide existed and have not been re-confirmed with them
+  step by step, so sections 1 to 6 are unverified rather than done.
+sections:
+  - n: 1
+    status: unverified
+    note: Repository and site folder exist; the scaffold script is new and has only been run in a test folder.
+  - n: 2
+    status: unverified
+  - n: 3
+    status: unverified
+    note: Build settings are recorded in the site repository's docs.
+  - n: 4
+    status: unverified
+  - n: 5
+    status: unverified
+    note: Threads clone and push the repository today.
+  - n: 6
+    status: unverified
+  - n: 7
+    status: unverified
+    note: Straight-to-main publishing is in daily use; 07-check-live.sh has not been run by the person.
+  - n: 8
+    status: unverified
+    note: A save point file exists in the site repository; a revert to a save point has not been reported.
+next:
+  - Ask the person to confirm sections 2 to 4 match what they clicked in Cloudflare, and correct any step that differs.
+  - Ask how www and the second domain are handled today, and record it under decisions.
+decisions:
+  - Plain HTML in site/ with no build step.
+  - Publish by pushing straight to main, no pull requests, until the person says otherwise.
+  - A glossary file in the repository names the parts of the site.
+gotchas: []
+open_questions:
+  - Is www redirected to the root domain, or added as a second custom domain?
+  - Should the guide name the real domain or stay generic?
+environment:
+  hosting: Cloudflare Pages (Git integration)
+  site_type: static HTML, no build step
+  publish_branch: main

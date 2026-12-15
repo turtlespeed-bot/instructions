@@ -1,0 +1,43 @@
+spec: 1
+guide: florida-small-business-startup
+updated: 2026-12-15T01:05:00Z
+overall: not-started
+summary: >-
+  Guide written from official sources. No step has been confirmed as done by
+  the person yet, so every section is todo until they report progress.
+sections:
+  - n: 1
+    status: todo
+  - n: 2
+    status: todo
+  - n: 3
+    status: todo
+  - n: 4
+    status: todo
+  - n: 5
+    status: todo
+  - n: 6
+    status: todo
+  - n: 7
+    status: todo
+  - n: 8
+    status: todo
+  - n: 9
+    status: todo
+  - n: 10
+    status: todo
+  - n: 11
+    status: todo
+  - n: 12
+    status: todo
+next:
+  - Ask the person which sections are already done and mark only those.
+  - Section 1 first if no lease is signed yet, since zoning decides whether the address works.
+decisions: []
+gotchas: []
+open_questions:
+  - Which steps has the person already completed?
+  - Will the business install anything in buildings (real property contract), or only sell goods uninstalled? It changes how sales tax applies (section 6).
+environment:
+  state: Florida
+  structure_assumed: single-member LLC, no employees
