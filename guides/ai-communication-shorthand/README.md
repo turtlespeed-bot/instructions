@@ -296,7 +296,7 @@ The four that make parts:
 
 | Word | Machine | Key specs |
 | --- | --- | --- |
-| `CNC` | Laguna Swift CNC router | 5 x 10 ft vacuum table. Machine 144 x 90 x 58 in, about 2,600 lb. Cuts plywood, MDF, hardwood and plastic sheet; no metals |
+| `CNC` | Laguna Swift CNC router | 5 x 10 ft vacuum table. Machine 144 x 90 x 58 in, about 2,600 lb. Cuts plywood, MDF, hardwood and plastic sheet, plus aluminum, brass and similar soft metals with the right bits and slower speeds; not stainless or other hard steels |
 | `LASER` | xTool F2 Ultra laser | Two lasers in one: 60 W MOPA fiber for metal (black and colour marks on stainless and anodized aluminum) and 40 W blue diode for wood and leather. Marks 8.6 x 8.6 in (220 x 220 mm), or 8.6 x 19.7 in (220 x 500 mm) on its conveyor. Machine 11.6 x 16.9 x 20.5 in, 47 lb |
 | `3D` | Formlabs Form 4 resin printer | Build volume 7.9 x 4.9 x 8.3 in (200 x 125 x 210 mm). Machine 15.7 x 14.5 x 21.9 in, 33.2 in with the cover open. Fit clearance 0.10 mm per side |
 | `3D SMALL` | Form Studio 1 resin printer | The smaller second printer. 13.5 x 12.4 x 19.8 in, 31.1 in with the cover open, 32 lb. Build volume to confirm |
