@@ -1,6 +1,6 @@
 spec: 1
 guide: ai-communication-shorthand
-updated: 2026-12-15T02:40:00Z
+updated: 2026-12-19T17:45:00Z
 overall: in-progress
 summary: >-
   First version written. The codes are the agent's proposals; the person has
@@ -27,6 +27,9 @@ sections:
     status: unverified
   - n: 10
     status: unverified
+  - n: 11
+    status: unverified
+    note: Machine codes added at the person's ask; the codes themselves are the agent's proposals.
 next:
   - Person reads the code tables and says which codes to change or drop.
   - Mark a section done once the person has used its codes in real requests.

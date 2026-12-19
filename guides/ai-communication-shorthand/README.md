@@ -5,8 +5,8 @@ title: AI communication shorthand
 summary: Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as "VF WT 3C" for three concept sketches of a Victorian futurism work table.
 status: draft
 created: 2026-12-15
-updated: 2026-12-15
-tags: [communication, shorthand, glossary, website, furniture]
+updated: 2026-12-19
+tags: [communication, shorthand, glossary, website, furniture, machines]
 platforms: [any]
 sections:
   - n: 1
@@ -49,6 +49,10 @@ sections:
     title: Adding or changing a code
     platform: any
     scripts: []
+  - n: 11
+    title: Shop machines
+    platform: any
+    scripts: []
 ---
 
 # AI communication shorthand
@@ -64,7 +68,7 @@ Nothing here runs on a machine, so this guide has no scripts. Codes are not case
 
 ## 1. How to use it
 
-A request is built from up to five parts. Only the first two are needed, and the order does not matter.
+A request is built from up to six parts. Only the first two are needed, and the order does not matter.
 
 | Part | Answers | Example | Section |
 | --- | --- | --- | --- |
@@ -73,6 +77,7 @@ A request is built from up to five parts. Only the first two are needed, and the
 | Build or option | Which collection, size or add-on | `PW` | 3 |
 | What to make | Which output | `CL` | 5 |
 | How to work | How far to take it | `3C` | 6 |
+| Machine | Which shop machine does the job | `F2U` | 11 |
 
 1. Write the design and the piece: `VF WT` is the Victorian futurism work table.
 2. Add what is wanted: `VF WT CL` asks for its cut list.
@@ -109,7 +114,7 @@ A design is the look of a piece.
 | `S` `M` `L` | Small, medium, large, on pieces that come in sizes |
 | `KIT` | Kitchen cabinets. `KIT EL` is the Elemental kitchen, `KIT CUS` is Custom. Kitchens are quote-based |
 | `WIN` | Windows: powered blinds and shutters |
-| `MP` | Maker's plate: the numbered brass plate on every piece |
+| `MP` | Maker's plate: the numbered black anodized aluminum plate on every piece, marked on the laser (`F2U`) |
 | `HW` | Hardware. The standing rule is one metric set (M4, M6, M8 and flanged threaded inserts) on every piece |
 
 ## 4. Piece codes
@@ -270,6 +275,8 @@ The full glossary, with every part of every page and labeled pictures, is kept w
 | `YB desk FULL` | Add a desk in Yeobaek: its own group, an item card, a piece page with a drawing and an exploded view, and Add to cart. Say whether a Powered add-on would fit |
 | `RB C3 MODEL` | Make the cut list for the Robust three-drawer cabinet and export the 1:12 STL files from the same model |
 | `ALL DT COST` | Add every design's dining table to the piece cost calculator |
+| `YB TEA MP F2U?` | Can the laser mark the maker's plate for the Yeobaek tea stand? Answer only |
+| `RPS drawer pulls F4 1:1` | Design the resin printing station's drawer pulls to print full size on the Form 4 |
 | `VF WT PW?` | Would a Powered add-on fit the Victorian futurism work table? Answer only |
 | `HOME: Shop section above Singular` | On the Home page, move the Shop section above the Singular section |
 | `APO PP: add cherry to Wood picker, HOLD` | On the apothecary cabinet's piece page, add cherry to the wood picker, and show me before publishing |
@@ -285,6 +292,46 @@ The full glossary, with every part of every page and labeled pictures, is kept w
 4. When a name changes, keep the code and change the name beside it, so old messages still read correctly.
 5. New website words still go in the full website glossary first; add them to section 8 only if they come up often.
 
+## 11. Shop machines
+
+A machine code names the machine that does the job, so a design is sized and drawn for it. Sizes marked "to confirm" are estimates until the machine is measured.
+
+Cutting and dust:
+
+| Code | Machine | Key specs |
+| --- | --- | --- |
+| `SWF` | Laguna Swift CNC router | 5 x 10 ft vacuum table. Machine 144 x 90 x 58 in, about 2,600 lb. Cuts plywood, MDF, hardwood and plastic sheet; no metals |
+| `VP` | Vacuum pump for the CNC table | Separate from the machine. Size to confirm |
+| `CF3` | Laguna C\|Flux:3 cyclone dust collector | 3 HP, 220 V single phase, 8 in inlet, 46 gallon drum, about 373 lb, about 48 x 28 x 89 in |
+| `MS` | Bosch GCM12SD 12 in glide miter saw | 32 3/8 x 26 1/2 x 27 in, 65 lb. Needs no room behind it |
+| `TS` | Table saw | Brand not chosen. Planned as a cabinet saw with a 52 in rip fence |
+| `RT` | Router table | Built into the miter saw station |
+
+Laser:
+
+| Code | Machine | Key specs |
+| --- | --- | --- |
+| `F2U` | xTool F2 Ultra laser | Two lasers in one: 60 W MOPA fiber for metal (black and colour marks on stainless and anodized aluminum) and 40 W blue diode for wood and leather. Marks 8.6 x 8.6 in (220 x 220 mm). Machine 11.6 x 16.9 x 20.5 in, 47 lb |
+| `ASC` | xTool Auto Streamline Conveyor | Runs under the laser for batches and long parts: marking area becomes 8.6 x 19.7 in (220 x 500 mm). 39.4 x 11.4 x 3.5 in |
+| `AP2` | Smoke purifier for the laser | Planned: xTool SafetyPro AP2, 11.4 x 19.3 x 21.3 in |
+
+Resin 3D printing:
+
+| Code | Machine | Key specs |
+| --- | --- | --- |
+| `F4` | Formlabs Form 4 resin printer | Build volume 7.9 x 4.9 x 8.3 in (200 x 125 x 210 mm). Machine 15.7 x 14.5 x 21.9 in, 33.2 in with the cover open. Fit clearance 0.10 mm per side |
+| `FS1` | Form Studio 1 resin printer | Second printer. 13.5 x 12.4 x 19.8 in, 31.1 in with the cover open, 32 lb |
+| `FW` | Form Wash | 12.4 x 11.5 x 15.9 in, 28.1 in with the lid open |
+| `FC` | Form Cure | 13.3 x 15.9 x 14.6 in |
+
+How the codes are used:
+
+1. A machine code after a piece or part means "make it on this machine": `MP F2U` is the maker's plate marked on the laser.
+2. `STL` already means a 1:12 print on `F4`. Write `F4 1:1` for a part printed full size, and keep it inside the build volume or split it.
+3. Flat parts are nested for `SWF` on 5 x 10 ft sheets unless 4 x 8 is named.
+4. A design that will not fit a machine's working size is said so before anything is drawn.
+5. `CNC` and `3DP` stay the page codes (section 7). `SWF`, `F2U` and `F4` are the machines themselves.
+
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
@@ -292,4 +339,5 @@ The full glossary, with every part of every page and labeled pictures, is kept w
 | The agent built something when only a sketch was wanted | No `3C` or `HOLD` in the request, so the default applied | Add `3C` to pick from sketches, or `HOLD` to see it before it is published |
 | The agent made the piece in the wrong design | No design code, so it used Yeobaek | Put the design code first |
 | `KIT`, `WIN` or `TEST` was read as the wrong thing | They name both a product or way of working and a page | Add `page` after the code when the page is meant |
+| A part came back too big for the machine | No machine code, so it was not checked against a working size | Add the machine code (section 11), or ask with `?` whether it fits |
 | A code is not in this guide | It is new | Write the full name once; the agent adds a code under section 10 |
