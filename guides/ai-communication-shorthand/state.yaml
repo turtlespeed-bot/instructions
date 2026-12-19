@@ -1,6 +1,6 @@
 spec: 1
 guide: ai-communication-shorthand
-updated: 2026-12-19T17:45:00Z
+updated: 2026-12-19T17:50:00Z
 overall: in-progress
 summary: >-
   First version written. The codes are the agent's proposals; the person has
@@ -29,15 +29,17 @@ sections:
     status: unverified
   - n: 11
     status: unverified
-    note: Machine codes added at the person's ask; the codes themselves are the agent's proposals.
+    note: The person chose plain machine words (cnc, laser, 3d, 3d small) over letter codes.
 next:
   - Person reads the code tables and says which codes to change or drop.
   - Mark a section done once the person has used its codes in real requests.
 decisions:
   - Website part names keep their plain words; only pages get codes.
   - The full website glossary stays the place for new website words; this guide is the short version.
+  - Machines go by plain words (cnc, laser, 3d, 3d small), not letter codes.
+  - The retired collection codes and the Robust design code were removed; Robust is now part of Over Engineered.
 gotchas:
-  - KIT, WIN and TEST each name both a thing and a page; add "page" when the page is meant.
+  - KIT, WIN, CNC and TEST each name both a thing and a page; add "page" when the page is meant.
 open_questions:
-  - Are two-letter design codes (YB, VF, OE, RB, SK, SG) the right length, or are short words preferred?
+  - Are two-letter design codes (YB, VF, OE, SK, SG) the right length, or are short words preferred?
 environment: {}
