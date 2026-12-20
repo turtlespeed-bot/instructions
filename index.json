@@ -16,7 +16,8 @@
         "website",
         "furniture",
         "machines",
-        "engraving"
+        "engraving",
+        "electronics"
       ],
       "platforms": [
         "any"
@@ -93,12 +94,18 @@
           "title": "Fossils and slates",
           "platform": "any",
           "scripts": []
+        },
+        {
+          "n": 13,
+          "title": "Parts on hand",
+          "platform": "any",
+          "scripts": []
         }
       ],
       "path": "guides/ai-communication-shorthand/README.md",
       "url": "https://github.com/turtlespeed-bot/instructions/blob/main/guides/ai-communication-shorthand/README.md",
       "progress": "in-progress",
-      "progress_updated": "2026-12-20T18:40:00Z",
+      "progress_updated": "2026-12-20T21:00:00Z",
       "scripts": []
     },
     {

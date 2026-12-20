@@ -6,7 +6,7 @@ summary: Short codes and plain names for asking an AI agent for furniture design
 status: draft
 created: 2026-12-15
 updated: 2026-12-20
-tags: [communication, shorthand, glossary, website, furniture, machines, engraving]
+tags: [communication, shorthand, glossary, website, furniture, machines, engraving, electronics]
 platforms: [any]
 sections:
   - n: 1
@@ -55,6 +55,10 @@ sections:
     scripts: []
   - n: 12
     title: Fossils and slates
+    platform: any
+    scripts: []
+  - n: 13
+    title: Parts on hand
     platform: any
     scripts: []
 ---
@@ -379,6 +383,27 @@ How the words are used:
 | `OVERCLOCK 12 INFO PLATE` | Make the information plate for number 12 of the overclocking series |
 | `SAMPLE DEPTH MAP?` | Is the engineering sample slate's laser file ready? Answer only |
 | `CPU SEAT +0.2` | Make the processor seat 0.2 mm bigger per side |
+
+## 13. Parts on hand
+
+`PARTS` is the list of electronics parts already on the shelf, kept with the Powered files so new electronics can be designed around what is owned. One row per part number.
+
+| Short | Long |
+| --- | --- |
+| `PARTS <part number>` | Work out what this part is, tell me in one line, and add one to the list |
+| `PARTS +5 <part number>` | The same, and add five. If it is already listed, raise the count |
+| `PARTS -2 <part number>` | I used two; lower the count |
+| `PARTS <part number> bin 4` | Add it and note where it is kept |
+| `PARTS <part number>?` | Tell me what it is and whether it is listed. Change nothing |
+| `PARTS?` | Show me the whole list |
+| `PARTS? screens` | Show me only one kind, or what would suit a job: `PARTS? for a 24 V fan` |
+
+How the words are used:
+
+1. Several parts can go in one message, one per line or split by commas, each with its own count.
+2. The number is typed as printed on the part or its bag. A photo of the marking works too.
+3. The agent says how sure it is. A part it cannot identify is still listed as unknown, never under a guessed name, and it asks for a photo or a description.
+4. Each answer ends with where the part could be used, if anywhere.
 
 ## Troubleshooting
 
