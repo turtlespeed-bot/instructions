@@ -1,6 +1,6 @@
 spec: 1
 guide: ai-communication-shorthand
-updated: 2026-12-19T17:50:00Z
+updated: 2026-12-20T18:40:00Z
 overall: in-progress
 summary: >-
   First version written. The codes are the agent's proposals; the person has
@@ -30,6 +30,9 @@ sections:
   - n: 11
     status: unverified
     note: The person chose plain machine words (cnc, laser, 3d, 3d small) over letter codes.
+  - n: 12
+    status: unverified
+    note: Words for the fossil slate line added at the person's ask; the words themselves are the agent's proposals.
 next:
   - Person reads the code tables and says which codes to change or drop.
   - Mark a section done once the person has used its codes in real requests.

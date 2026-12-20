@@ -5,8 +5,8 @@ title: AI communication shorthand
 summary: Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as "VF WT 3C" for three concept sketches of a Victorian futurism work table.
 status: draft
 created: 2026-12-15
-updated: 2026-12-19
-tags: [communication, shorthand, glossary, website, furniture, machines]
+updated: 2026-12-20
+tags: [communication, shorthand, glossary, website, furniture, machines, engraving]
 platforms: [any]
 sections:
   - n: 1
@@ -51,6 +51,10 @@ sections:
     scripts: []
   - n: 11
     title: Shop machines
+    platform: any
+    scripts: []
+  - n: 12
+    title: Fossils and slates
     platform: any
     scripts: []
 ---
@@ -192,10 +196,10 @@ A page is one address on the site.
 | `PP` | Piece page. With a piece: `VF WT PP` |
 | `KIT` | Kitchens page |
 | `WIN` | Windows page |
-| `WS` | Workshop page |
+| `WS` | Workshop page. `WS cpu` is its processors section with the inventory |
 | `CNC page` | CNC services page. `CNC` alone is the machine (section 11) |
 | `3DP` | Resin 3D printing page |
-| `SHOP` | Shop (shirts) |
+| `SHOP` | Shop: shirts and fossil slates. `SHOP slates` is the fossil slates section |
 | `PWP` | Powered page |
 | `CART` | Cart page |
 | `TEST` | Test page |
@@ -323,6 +327,59 @@ How the words are used:
 4. A design that will not fit a machine's working size is said so before anything is drawn.
 5. `CNC` alone is the machine. Write `CNC page` for the CNC services page, and `3DP` for the resin 3D printing page (section 7).
 
+## 12. Fossils and slates
+
+The fossil slates are engraved slate tiles sold framed in the Shop. They go by plain words, like the machines.
+
+What is being made:
+
+| Word | Means |
+| --- | --- |
+| `SLATE` | One fossil slate as sold: an 8 in slate tile deep-engraved on the laser, in its frame, with its information plate |
+| `FOSSIL` | The engraved subject on a slate |
+| `DINO` | A slate of a real dinosaur, such as the velociraptor or the trackway |
+| `ALIEN` | A slate of an invented creature made to look like a real fossil. Its plate says it never lived |
+| `CPU` | A computer fossil: a slate engraved with a seat that holds a real used processor, so the chip looks found in the stone |
+
+The computer fossil series, each numbered on its plate:
+
+| Word | Series | Run |
+| --- | --- | --- |
+| `CPU` alone | The plain computer fossil. Each one holds a different chip | Not numbered |
+| `OVERCLOCK` | Overclocking series: the buried pencil design, all with the same 1000 model chip | 25 |
+| `TOP SPEED` | Top speed series, for the 1400 model. Design not picked yet | Not set |
+| `SAMPLE` | Engineering sample series: the wafer design, for rare and sample chips | 5 |
+
+A number after a series word is that slate's number: `OVERCLOCK 7` is No. 07 of 25.
+
+Parts and files:
+
+| Word | Means |
+| --- | --- |
+| `FRAME` | The thin sapele tray frame round the tile and its plate |
+| `INFO PLATE` | The black aluminum strip under the tile with the name, age and one fact. Not the maker's plate (`MP`) |
+| `DEPTH MAP` | The grayscale laser file for a slate: white is untouched, black is deepest |
+| `SEAT` | The square pocket a real processor sits in. It has its own deeper file for extra passes |
+| `PREVIEW` | The plain shaded picture drawn from the depth map |
+| `PICTURE` | The realistic framed product picture used on the shop card |
+| `CPU LIST` | The processor inventory on the Workshop page: on hand, needed and to find, per model |
+
+How the words are used:
+
+1. `3C` works here too: `ALIEN SLATE 3C` asks for three invented creatures to pick from before any is drawn at full size.
+2. A new slate with no output named gets its depth map, preview, picture and information plate. It goes on a shop card only when asked (`LIVE`).
+3. `CPU LIST +3 1000` adds three of the 1000 model to the count on hand. `CPU LIST need 25 1000` sets how many are needed.
+4. Concept sheets number their sketches `D1` to `D25` for dinosaurs and `A1` to `A25` for invented creatures, so `D16 A15` picks those two.
+5. Processor makers' names, logos and chip markings stay out of the pictures, plates and shop words.
+
+| Short | Long |
+| --- | --- |
+| `DINO SLATE 3C stegosaurus` | Show me three stegosaurus fossil designs for a slate and wait for my pick |
+| `A17 LIVE` | Draw invented creature number 17 at full size and add it to the Shop |
+| `OVERCLOCK 12 INFO PLATE` | Make the information plate for number 12 of the overclocking series |
+| `SAMPLE DEPTH MAP?` | Is the engineering sample slate's laser file ready? Answer only |
+| `CPU SEAT +0.2` | Make the processor seat 0.2 mm bigger per side |
+
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
@@ -331,4 +388,5 @@ How the words are used:
 | The agent made the piece in the wrong design | No design code, so it used Yeobaek | Put the design code first |
 | `KIT`, `WIN`, `CNC` or `TEST` was read as the wrong thing | They name both a product, machine or way of working and a page | Add `page` after the code when the page is meant |
 | A part came back too big for the machine | No machine word, so it was not checked against a working size | Add the machine word (section 11), or ask with `?` whether it fits |
+| The wrong plate was changed | "Plate" alone can mean the maker's plate or a slate's information plate | Write `MP` for the maker's plate and `INFO PLATE` for the one on a slate |
 | A code is not in this guide | It is new | Write the full name once; the agent adds a code under section 10 |
