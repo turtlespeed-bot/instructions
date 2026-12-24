@@ -5,8 +5,8 @@ title: Website setup with Claude, GitHub and Cloudflare Pages
 summary: Set up a plain HTML website so that asking Claude for a change in a project thread edits the GitHub repository, and Cloudflare Pages publishes every push to main on your own domain within a minute or two.
 status: draft
 created: 2026-12-14
-updated: 2026-12-14
-tags: [website, claude, github, cloudflare-pages, static-site]
+updated: 2026-12-23
+tags: [website, claude, github, cloudflare-pages, static-site, cloudflare-access, cloudflare-d1]
 platforms: [any]
 sections:
   - n: 1
@@ -41,6 +41,18 @@ sections:
     title: Undo changes and keep save points
     platform: any
     scripts: []
+  - n: 9
+    title: Add a private area behind a login
+    platform: any
+    scripts: [09-check-private.sh]
+  - n: 10
+    title: Keep costs out of the public files
+    platform: any
+    scripts: []
+  - n: 11
+    title: Add a database for the private area
+    platform: any
+    scripts: []
 ---
 
 # Website setup with Claude, GitHub and Cloudflare Pages
@@ -59,7 +71,7 @@ The site is plain HTML, CSS and a little JavaScript with **no build step**: the 
 you, in a Claude thread  ->  commit on main (GitHub)  ->  Cloudflare Pages deploy  ->  https://<domain>
 ```
 
-Sections 1 to 6 are done once. Sections 7 and 8 are the everyday loop. Angle brackets are placeholders: `<owner>/<repo>` is your repository and `<domain>` your domain.
+Sections 1 to 6 are done once. Sections 7 and 8 are the everyday loop. Sections 9 to 11 are optional: a private area for the owner, with a login and a database, on the same site. Angle brackets are placeholders: `<owner>/<repo>` is your repository and `<domain>` your domain.
 
 ## 1. Create the GitHub repository and the site folder
 
@@ -180,11 +192,85 @@ Every change is a commit, and GitHub keeps all of them, so nothing is ever lost.
 
     Only `site/` is restored, in a new commit, so the history stays and the rewind is published like any other change.
 
+## 9. Add a private area behind a login
+
+**Script:** [scripts/09-check-private.sh](scripts/09-check-private.sh) checks, without signing in, that each private address asks for the login.
+
+A static site has no accounts, but Cloudflare Access can put a login in front of one folder. The owner types an email address, gets a one-time code by email, and only approved addresses get in. It is free for a small team. Use it for owner-only pages such as cost calculators. Customers need no login.
+
+1. Pick one folder for everything private, for example `site/office/`, so one rule covers every page and file added later. Give its pages their own plain header: no cart, no customer menu.
+2. Mark it as not for search engines: `<meta name="robots" content="noindex, nofollow">` in each page and `Disallow: /office/` in `robots.txt`. This is only a courtesy to search engines. The login is what protects it.
+3. In the Cloudflare dashboard, open **Zero Trust**. The first time, it asks for a team name and a plan; choose Free.
+4. Go to **Access**, **Applications**, **Add an application**, and choose **Self-hosted**.
+5. Under **Public hostnames**, add one row per domain the site answers on: leave the subdomain empty, pick the domain from the list, and type the path `office` (no leading slash).
+6. Add a policy: action **Allow**, selector **Emails**, and the owner's email address. Leave the login method as **One-time PIN**.
+7. Go through to the last screen and press the final **Create** or **Save** button. The application protects nothing until it appears in the Applications list.
+8. Test in a private browser window: the page must ask for an email and send a code. Then run the script against every domain and against a data file in the folder.
+
+Two more doors need closing, because Cloudflare Pages serves the same files at other addresses:
+
+- **The `.pages.dev` address.** It is not offered in the Access domain list. Make the folder not exist there with a small Pages Function, saved as `functions/office/_middleware.js` at the top of the repository (next to `site/`, not inside it):
+
+    ```js
+    export async function onRequest(context) {
+      const host = new URL(context.request.url).hostname;
+      if (host.endsWith('.pages.dev')) return new Response('Not found', { status: 404 });
+      return context.next();
+    }
+    ```
+
+- **Old versions of the site.** Every past deployment stays reachable at its own `<code>.<project>.pages.dev` address, including versions from before a file was made private. In the Pages project, open **Settings**, **General**, and turn on the **Access policy** for preview deployments. It then reads "Preview deployments are restricted by a Cloudflare Access policy".
+
+Once the lock is on, Claude's cloud sessions cannot open the private pages on the live site either. They test them on a local copy and confirm only that the live address asks for the login.
+
+## 10. Keep costs out of the public files
+
+A calculator that runs in the visitor's browser needs its numbers in a file the browser can fetch, and anyone can open that file. Hiding the page does not hide the file.
+
+1. Keep the real costs, hours, hourly rate and markup in one file inside the private folder, for example `site/office/costs.json`.
+2. Have a small script in the repository work out a **selling-price table** from it, with the rate and markup already multiplied in, and write that to a public file such as `site/data/prices.json`. The public page reads only this table. A visitor can see prices, which are public anyway, but cannot work back to the costs.
+3. Give the private area its own copy of the calculator that reads the cost file and shows the breakdown.
+4. Check both sides agree: run the public and the private calculation on a few hundred random sizes and compare the totals.
+5. After moving a file from public to private, expect Cloudflare to serve the saved copy of the old address for a few hours. Clear it at once with **Caching**, **Configuration**, **Purge Everything**.
+6. Rerun the script after every rate change, so the public prices follow.
+
+## 11. Add a database for the private area
+
+Without a database, numbers typed into a page are gone on reload, and every saved change has to go through the repository. Cloudflare D1 is a small SQL database in the same account. Its free plan is far more than a one-person business uses.
+
+1. In the Cloudflare dashboard, open **Storage & Databases**, **D1**, and create a database. Copy its name and its **Database ID**. The ID is an identifier, not a password.
+2. Link it to the site in the repository's `wrangler.toml`. When that file holds the Pages settings, Cloudflare reads database links from it and the dashboard's Bindings screen is managed by the file:
+
+    ```toml
+    name = "<project>"
+    pages_build_output_dir = "site"
+
+    [[d1_databases]]
+    binding = "DB"
+    database_name = "<database-name>"
+    database_id = "<database-id>"
+    ```
+
+3. Put the scripts that use the database under the private folder's path, for example `functions/office/api/`, so the login from section 9 covers them. A first script that proves the link works:
+
+    ```js
+    // functions/office/api/db-check.js  ->  /office/api/db-check
+    export async function onRequestGet({ env }) {
+      if (!env.DB) return Response.json({ ok: false, problem: 'No DB binding' }, { status: 500 });
+      const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all();
+      return Response.json({ ok: true, tables: results.map((r) => r.name) });
+    }
+    ```
+
+4. Push, wait for the deployment, sign in and open `/office/api/db-check`. It should answer `"ok": true`.
+5. Never let a public page call a script that writes to the database. Anything outside the private path is open to everyone.
+6. The repository no longer records every change once data lives in the database. Export the database back to the repository on a schedule, so there is still a history and a backup.
+
 ## Security notes
 
 - A push to `main` publishes immediately. Keep write access to the repository limited, and give both GitHub apps (Cloudflare Pages and Claude) access to selected repositories only.
 - Turn on two-step sign-in for GitHub, Cloudflare and Claude. Any one of them can change the live site.
-- Everything in `site/` is public the moment it is pushed, even if the repository is private. Keep cut lists, costs, supplier prices and customer details out of that folder.
+- Everything in `site/` is public the moment it is pushed, even if the repository is private. Keep cut lists, costs, supplier prices and customer details out of that folder, or inside a private area locked as in section 9. A private area has three doors: each domain, the `.pages.dev` address and the old deployments. Close all three.
 - Forms on a static site have no server. Until a form service is connected, say so on the page, and never collect card details on a page you built yourself.
 
 ## Troubleshooting
@@ -197,6 +283,9 @@ Every change is a commit, and GitHub keeps all of them, so nothing is ever lost.
 | The custom domain shows a 522 error | A DNS record was made by hand before the domain was added to the Pages project | Remove the record, add the domain under Custom domains, and let Cloudflare create it. |
 | The custom domain stays "verifying" | Nameservers not yet switched, or CAA records block Cloudflare's certificate | Wait for the domain to show active; remove or widen the CAA records. |
 | A change is pushed but the old page still shows | Browser cache, or a stylesheet's version code was not updated | Reload; check the deployment finished; update the `?v=` code on the changed file. |
+| The private page still opens without a login | The Access application was never saved, or its path is wrong | Check it is in the Applications list; the path is `office` with no leading slash; try `office/*`. Test in a private window. |
+| A file that was made private still opens at its old public address | Cloudflare is serving a saved copy | Purge the cache (section 10, step 5), or wait a few hours. |
+| The dashboard will not let you add a database binding | The repository's `wrangler.toml` manages the project's settings | Add the binding to that file (section 11, step 2) and push. |
 | Claude says it cannot read or push to the repository | GitHub not connected, or the Claude GitHub App is not installed on that repository | Redo section 5, steps 1 and 2. |
 | A thread's work is missing later | The session ended before the commit was pushed | Ask Claude to commit and push before you leave a thread; check the repository's commit list. |
 
@@ -205,6 +294,7 @@ Every change is a commit, and GitHub keeps all of them, so nothing is ever lost.
 - Add a `sitemap.xml` and `robots.txt` once the real pages exist.
 - Switch to pull requests with preview links when the site starts taking orders.
 - Connect a payment or form service when you are ready to replace email orders.
+- Move saved rates and stock counts into the database, with pages in the private area to edit them.
 
 ## Sources
 
@@ -212,3 +302,6 @@ Every change is a commit, and GitHub keeps all of them, so nothing is ever lost.
 - [Custom domains, Cloudflare Pages docs](https://developers.cloudflare.com/pages/configuration/custom-domains/): root domains need the zone on Cloudflare, the 522 warning, CAA records
 - [Redirecting www to domain apex, Cloudflare Pages docs](https://developers.cloudflare.com/pages/how-to/www-redirect/): the Bulk Redirect for `www`
 - [Use Claude Code in the cloud, Claude Code docs](https://code.claude.com/docs/en/claude-code-on-the-web): cloud sessions clone from GitHub and push branches; projects need the Claude GitHub App on each repository
+- [Self-hosted applications, Cloudflare One docs](https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-public-app/): adding an application with a domain and path, and an Allow policy
+- [One-time PIN login, Cloudflare One docs](https://developers.cloudflare.com/cloudflare-one/identity/one-time-pin): the emailed code
+- [D1 pricing, Cloudflare docs](https://developers.cloudflare.com/d1/platform/pricing/): the free plan's daily limits

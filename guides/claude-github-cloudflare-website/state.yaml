@@ -1,6 +1,6 @@
 spec: 1
 guide: claude-github-cloudflare-website
-updated: 2026-12-14T19:50:00Z
+updated: 2026-12-24T02:55:00Z
 overall: in-progress
 summary: >-
   Written from a working setup: a site repository whose docs say Cloudflare
@@ -30,14 +30,30 @@ sections:
   - n: 8
     status: unverified
     note: A save point file exists in the site repository; a revert to a save point has not been reported.
+  - n: 9
+    status: done
+    note: Person set up the Access application on both domains and the preview access policy on 2026-12-23 and confirmed the login in a private window and Not found on the pages.dev address.
+  - n: 10
+    status: unverified
+    note: Costs moved to the private folder and the public page reads a selling-price table; checked by the agent on 420 sizes, not yet by the person.
+  - n: 11
+    status: done
+    note: Person created the D1 database and, after the binding was deployed, reported that the db-check address answers ok true with no tables yet (2026-12-23). Step 6, the scheduled export, is not set up.
 next:
+  - Set up the scheduled export of the database to the repository once it holds data (section 11, step 6).
   - Ask the person to confirm sections 2 to 4 match what they clicked in Cloudflare, and correct any step that differs.
   - Ask how www and the second domain are handled today, and record it under decisions.
 decisions:
   - Plain HTML in site/ with no build step.
   - Publish by pushing straight to main, no pull requests, until the person says otherwise.
   - A glossary file in the repository names the parts of the site.
-gotchas: []
+  - One private folder, /office/, behind Cloudflare Access with a one-time PIN; customers get no login.
+  - Cloudflare D1 for saved data, linked through wrangler.toml as DB.
+gotchas:
+  - The Access application protected nothing until the final Create button was pressed.
+  - The pages.dev address is not in the Access domain list; a Pages Function returns 404 for the private folder there.
+  - A file moved from public to private stayed readable at its old address for hours from Cloudflare's cache.
+  - The sections 9 to 11 dashboard steps were written from memory (Cloudflare's docs were not reachable from the session); menu names may differ.
 open_questions:
   - Is www redirected to the root domain, or added as a second custom domain?
   - Should the guide name the real domain or stay generic?
