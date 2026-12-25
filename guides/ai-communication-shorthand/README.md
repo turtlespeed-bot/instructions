@@ -5,7 +5,7 @@ title: AI communication shorthand
 summary: Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as "VF WT 3C" for three concept sketches of a Victorian futurism work table.
 status: draft
 created: 2026-12-15
-updated: 2026-12-20
+updated: 2026-12-25
 tags: [communication, shorthand, glossary, website, furniture, machines, engraving, electronics]
 platforms: [any]
 sections:
@@ -100,7 +100,7 @@ A design is the look of a piece.
 
 | Code | Design | In a few words |
 | --- | --- | --- |
-| `YB` | Yeobaek | Korean influenced, clean lines, top floats on a shadow gap. File names and page addresses still use its first name, `shadowline` |
+| `YB` | Yeobaek | Korean influenced, clean lines, top floats on a shadow gap. File names and page addresses say `yeobaek` (old `shadowline` addresses redirect) |
 | `VF` | Victorian futurism | One working mechanism on show per piece, and it does a job. Never called "steampunk" |
 | `OE` | Over Engineered | Plywood, industrial and shop-sturdy: flush bolts into threaded inserts, stainless parts |
 | `SK` | Stack | Modular blocks on a grid, joined by studs |
