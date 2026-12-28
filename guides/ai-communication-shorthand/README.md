@@ -2,7 +2,7 @@
 spec: 1
 id: ai-communication-shorthand
 title: AI communication shorthand
-summary: Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as "YBF WT 3C" for three concept sketches of a Yeobaek Futurism table.
+summary: Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as "YBF T 3C" for three concept sketches of a Yeobaek Futurism table.
 status: draft
 created: 2026-12-15
 updated: 2026-12-28
@@ -104,7 +104,7 @@ A design is the look of a piece.
 | `YB1` (or `S1`) | Yeobaek S1 | The original Yeobaek, the higher end line |
 | `YB2` (or `S2`) | Yeobaek S2 | Walnut with a stainless steel band, closed base. Higher end |
 | `YBS` (or `SHOP`) | Yeobaek Shop | Baltic birch plywood only, for the shop or garage. Also has the woodworking table |
-| `YBF` | Yeobaek Futurism | One working mechanism on show per piece, in brushed stainless steel, and it does a job. Pet pieces, windows and one Singular work table; no other furniture |
+| `YBF` | Yeobaek Futurism | One working mechanism on show per piece, in brushed stainless steel, and it does a job. Pet pieces, windows and one Singular table; no other furniture |
 | `SG` | Singular | One-off pieces, each its own design, made once |
 
 `ALL` in place of a design means every design and series that has that piece. There are two designs, Yeobaek and Singular; the series are all Yeobaek.
