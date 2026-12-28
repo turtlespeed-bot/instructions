@@ -2,10 +2,10 @@
 spec: 1
 id: ai-communication-shorthand
 title: AI communication shorthand
-summary: Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as "VF WT 3C" for three concept sketches of a Victorian futurism work table.
+summary: Short codes and plain names for asking an AI agent for furniture design work and website changes in fewer words, such as "YBF WT 3C" for three concept sketches of a Yeobaek series Futurism work table.
 status: draft
 created: 2026-12-15
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [communication, shorthand, glossary, website, furniture, machines, engraving, electronics]
 platforms: [any]
 sections:
@@ -72,7 +72,7 @@ A shared set of short codes and plain names for a furniture maker and the AI age
 - **The person:** writes a request with the codes below, in any order, mixed with plain words where that is easier.
 - **The agent:** reads this guide first, expands every code before starting, says in one line how it read the request, and asks only when a code is missing or two readings are possible.
 
-Nothing here runs on a machine, so this guide has no scripts. Codes are not case sensitive: `vf wt` and `VF WT` mean the same.
+Nothing here runs on a machine, so this guide has no scripts. Codes are not case sensitive: `ybf wt` and `YBF WT` mean the same.
 
 ## 1. How to use it
 
@@ -80,16 +80,16 @@ A request is built from up to six parts. Only the first two are needed, and the 
 
 | Part | Answers | Example | Section |
 | --- | --- | --- | --- |
-| Design | Which look | `VF` | 2 |
+| Design | Which look | `YBF` | 2 |
 | Piece | Which piece of furniture | `WT` | 4 |
 | Build or option | Which size, upgrade or add-on | `PW` | 3 |
 | What to make | Which output | `CL` | 5 |
 | How to work | How far to take it | `3C` | 6 |
 | Machine | Which shop machine does the job | `LASER` | 11 |
 
-1. Write the design and the piece: `VF WT` is the Victorian futurism work table.
-2. Add what is wanted: `VF WT CL` asks for its cut list.
-3. Add how to work when it matters: `VF WT 3C` asks for three concept sketches to pick from before anything is built.
+1. Write the design and the piece: `YBF WT` is the Yeobaek series Futurism work table.
+2. Add what is wanted: `YBF WT CL` asks for its cut list.
+3. Add how to work when it matters: `YBF WT 3C` asks for three concept sketches to pick from before anything is built.
 4. Use plain words for anything that has no code. A code never has to be used.
 
 When a request leaves a part out, the agent uses the standing rule for that part (section 6, "Defaults") and says so.
@@ -101,12 +101,11 @@ A design is the look of a piece.
 | Code | Design | In a few words |
 | --- | --- | --- |
 | `YB` | Yeobaek | Korean influenced, clean lines, top floats on a shadow gap. File names and page addresses say `yeobaek` (old `shadowline` addresses redirect) |
-| `VF` | Victorian futurism | One working mechanism on show per piece, and it does a job. Never called "steampunk" |
-| `OE` | Over Engineered | Plywood, industrial and shop-sturdy: flush bolts into threaded inserts, stainless parts |
-| `SK` | Stack | Modular blocks on a grid, joined by studs |
+| `YB1` `YB2` `YB3` | Yeobaek series 1, 2 and 3 | The numbered series, each with a closed base and one material: 1 is walnut with clear anodized aluminum, 2 is Baltic birch plywood only, 3 is walnut with a stainless steel band |
+| `YBF` | Yeobaek series Futurism | The series with one working mechanism on show per piece, in brushed stainless steel, and it does a job |
 | `SG` | Singular | One-off pieces, each its own design, made once |
 
-`ALL` in place of a design means every design that has that piece.
+`ALL` in place of a design means every design and series that has that piece. There are two designs, Yeobaek and Singular; the series are all Yeobaek.
 
 ## 3. Build and option codes
 
@@ -117,7 +116,7 @@ A design is the look of a piece.
 | `PW?` | Say whether a Powered add-on would fit this piece, and what it would do |
 | `MAN` | Manual version of something that also comes Powered |
 | `S` `M` `L` | Small, medium, large, on pieces that come in sizes |
-| `KIT` | Kitchen cabinets. `KIT STD` is the Standard kitchen, `KIT CUS` is Custom, and `YB KIT` or `VF KIT` names a design's kitchen. Kitchens are quote-based |
+| `KIT` | Kitchen cabinets. `KIT STD` is the Standard kitchen, `KIT CUS` is Custom, and `YB KIT` or `YBF KIT` names that kitchen. Kitchens are quote-based |
 | `WIN` | Windows: powered blinds and shutters |
 | `MP` | Maker's plate: the numbered black anodized aluminum plate on every piece, marked on the laser |
 | `HW` | Hardware. The standing rule is one metric set (M4, M6, M8 and flanged threaded inserts) on every piece |
@@ -134,9 +133,7 @@ A design is the look of a piece.
 | `C3` | Three-drawer cabinet |
 | `APO` | Apothecary cabinet (`APO S`, `APO M`, `APO L`) |
 | `SC` | Secret cabinets. `SC-T` is the second turn cabinet, `SC-L` is the sash lift console |
-| `RPS` | Resin printing station |
-| `BPC` | Backup power cabinet |
-| `SOFA` `LOVE` `ARM` `REC` | Sofa, loveseat, armchair, recliner. `SET` is all four |
+| `SOFA` `LOVE` `ARM` | Sofa, loveseat, armchair. `SET` is all three |
 | `DB` | Dog bed |
 | `CB` | Cat bed |
 | `SP` | Cat scratch pad |
@@ -147,7 +144,7 @@ A design is the look of a piece.
 | `PETS` | Every pet piece |
 | `TEA` `BOX` `CAN` | Tea stand, keepsake box, candle blocks (the small pieces) |
 
-A design code and a piece code together name one piece: `YB APO L` is the large Yeobaek apothecary cabinet, `OE PC` is the Over Engineered pet crate.
+A design code and a piece code together name one piece: `YB APO L` is the large Yeobaek apothecary cabinet, `YBF PC` is the Yeobaek series Futurism pet crate.
 
 ## 5. What to make
 
@@ -178,13 +175,13 @@ A design code and a piece code together name one piece: `YB APO L` is the large 
 | `HOLD` | Build it but do not publish; show it first |
 | `SAVE` | Make a save point: a named state of the site that can be gone back to |
 | `BACK` | Go back to a save point or undo the last change. `BACK 1` is save point 1 |
-| `LIKE` | Do it the way another piece does: `OE C3 LIKE YB C3` |
+| `LIKE` | Do it the way another piece does: `YB2 C3 LIKE YB C3` |
 | `?` | A question only. Answer it and change nothing |
 | `SAME` | Same request as last time, for the piece that follows |
 
 Defaults, used when a request leaves the part out:
 
-- No design: Yeobaek.
+- No design: Yeobaek, with no series.
 - A new piece with no output named: `FULL`, plus a line answering `PW?`.
 - A cut list always comes with its STL files (`MODEL`).
 - No `HOLD` or `TEST`: changes are published.
@@ -197,7 +194,7 @@ A page is one address on the site.
 | --- | --- |
 | `HOME` | Home page |
 | `FURN` | Furniture page |
-| `PP` | Piece page. With a piece: `VF WT PP` |
+| `PP` | Piece page. With a piece: `YBF WT PP` |
 | `KIT` | Kitchens page |
 | `WIN` | Windows page |
 | `WS` | Workshop page. `WS cpu` is its processors section with the inventory |
@@ -274,18 +271,18 @@ The full glossary, with every part of every page and labeled pictures, is kept w
 
 | Short | Long |
 | --- | --- |
-| `VF desk 3C` | Show me three concept sketches of a desk in the Victorian futurism design, and wait for my pick before building anything |
+| `YBF desk 3C` | Show me three concept sketches of a desk in Yeobaek series Futurism, and wait for my pick before building anything |
 | `#2+ thinner top` | Go with concept number 2, but make the top thinner |
 | `YB desk FULL` | Add a desk in Yeobaek: its own group, an item card, a piece page with a drawing and an exploded view, and Add to cart. Say whether a Powered add-on would fit |
-| `OE C3 MODEL` | Make the cut list for the Over Engineered three-drawer cabinet and export the 1:12 STL files from the same model |
-| `ALL DT COST` | Add every design's dining table to the piece cost calculator |
+| `YB2 C3 MODEL` | Make the cut list for the Yeobaek series 2 three-drawer cabinet and export the 1:12 STL files from the same model |
+| `ALL DT COST` | Add every dining table to the piece cost calculator |
 | `YB TEA MP LASER?` | Can the laser mark the maker's plate for the Yeobaek tea stand? Answer only |
-| `RPS drawer pulls 3D 1:1` | Design the resin printing station's drawer pulls to print full size on the Form 4 |
-| `VF WT PW?` | Would a Powered add-on fit the Victorian futurism work table? Answer only |
+| `YB1 C10 lip pulls 3D 1:1` | Design the Yeobaek series 1 ten-drawer cabinet's lip pulls to print full size on the Form 4 |
+| `YBF WT PW?` | Would a Powered add-on fit the Yeobaek series Futurism work table? Answer only |
 | `HOME: Shop section above Singular` | On the Home page, move the Shop section above the Singular section |
 | `APO PP: add cherry to Wood picker, HOLD` | On the apothecary cabinet's piece page, add cherry to the wood picker, and show me before publishing |
-| `OE PC LIKE YB PC, S M L` | Make the Over Engineered pet crate come in the same three sizes as the Yeobaek one |
-| `SAVE then HOME hero art = VF WB` | Make a save point, then use the Victorian futurism woodworking bench as the hero art on Home |
+| `YBF PC LIKE YB PC, S M L` | Make the Yeobaek series Futurism pet crate come in the same three sizes as the Yeobaek one |
+| `SAVE then HOME hero art = YB2 WB` | Make a save point, then use the Yeobaek series 2 woodworking bench as the hero art on Home |
 | `BACK 1?` | What would going back to save point 1 undo? Answer only, change nothing |
 
 ## 10. Adding or changing a code

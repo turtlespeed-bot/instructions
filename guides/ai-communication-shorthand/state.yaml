@@ -1,6 +1,6 @@
 spec: 1
 guide: ai-communication-shorthand
-updated: 2026-12-20T21:00:00Z
+updated: 2026-12-28T04:30:00Z
 overall: in-progress
 summary: >-
   First version written. The codes are the agent's proposals; the person has
@@ -43,9 +43,10 @@ decisions:
   - Website part names keep their plain words; only pages get codes.
   - The full website glossary stays the place for new website words; this guide is the short version.
   - Machines go by plain words (cnc, laser, 3d, 3d small), not letter codes.
-  - The retired collection codes and the Robust design code were removed; Robust is now part of Over Engineered.
+  - The retired collection codes were removed.
+  - Dec 27, 2026, at the person's ask, only two designs remain, Yeobaek and Singular. The other design codes were removed. Yeobaek series have codes YB1, YB2, YB3 and YBF (series Futurism).
 gotchas:
   - KIT, WIN, CNC and TEST each name both a thing and a page; add "page" when the page is meant.
 open_questions:
-  - Are two-letter design codes (YB, VF, OE, SK, SG) the right length, or are short words preferred?
+  - Are short design codes (YB, YB1, YB2, YB3, YBF, SG) the right length, or are short words preferred?
 environment: {}
