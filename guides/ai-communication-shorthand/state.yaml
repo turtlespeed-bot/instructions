@@ -1,6 +1,6 @@
 spec: 1
 guide: ai-communication-shorthand
-updated: 2026-12-28T04:30:00Z
+updated: 2026-12-28T04:45:00Z
 overall: in-progress
 summary: >-
   First version written. The codes are the agent's proposals; the person has
@@ -44,7 +44,7 @@ decisions:
   - The full website glossary stays the place for new website words; this guide is the short version.
   - Machines go by plain words (cnc, laser, 3d, 3d small), not letter codes.
   - The retired collection codes were removed.
-  - Dec 27, 2026, at the person's ask, only two designs remain, Yeobaek and Singular. The other design codes were removed. Yeobaek series have codes YB1, YB2, YB3 and YBF (series Futurism).
+  - Dec 27, 2026, at the person's ask, only two designs remain, Yeobaek and Singular. The other design codes were removed. Yeobaek S1, S2 and S3 have codes YB1, YB2, YB3 (or S1, S2, S3) and Yeobaek Futurism is YBF; it covers pet pieces, windows and one Singular work table only.
 gotchas:
   - KIT, WIN, CNC and TEST each name both a thing and a page; add "page" when the page is meant.
 open_questions:
